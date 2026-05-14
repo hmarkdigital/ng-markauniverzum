@@ -1,0 +1,1226 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Neptun Globe Kft. — Márkauniverzum · dropline</title>
+<meta name="description" content="A dropline ügynökség stratégiai és árajánlati dokumentuma a Neptun Globe Kft. négy márkájának integrált kommunikációs kezelésére." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@900,700,500,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800&family=Libre+Baskerville:wght@400;700&family=Raleway:wght@400;500;600;700&display=swap">
+
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Satoshi','Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:#090909;color:#fff;-webkit-font-smoothing:antialiased;line-height:1.5;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+
+:root{
+  --dl-black:#090909;
+  --dl-charcoal:#141414;
+  --dl-surface:#1a1a1a;
+  --dl-blue:#001AFF;
+  --dl-gray:#b3b3b3;
+  --dl-gray-dim:#6b6b6b;
+  --dl-border:rgba(255,255,255,0.08);
+  --dl-border-strong:rgba(255,255,255,0.18);
+}
+
+/* ===== CURSOR AURA — global blue glow that follows the cursor ===== */
+.cursor-aura{
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(800px circle at var(--cx,50%) var(--cy,30%), rgba(0,26,255,0.32), transparent 55%);
+  opacity:1;will-change:background;
+}
+@media (max-width:700px){.cursor-aura{background:radial-gradient(500px circle at 50% 25%, rgba(0,26,255,0.22), transparent 60%)}}
+
+.gradient{
+  background:linear-gradient(90deg, #001AFF 0%, #4d5eff 25%, #ffffff 50%, #4d5eff 75%, #001AFF 100%);
+  background-size:220% auto;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  display:inline-block;
+  padding-bottom:0.28em;
+  line-height:1.28;
+  animation:shimmer 6.5s ease-in-out infinite;
+}
+.gradient-anim{
+  animation:shimmer 5.5s ease-in-out infinite;
+}
+@keyframes shimmer{
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.eyebrow{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;font-weight:600;color:var(--dl-gray)}
+.h2{font-size:clamp(28px,4vw,52px);line-height:1.18;letter-spacing:-0.022em;font-weight:800;margin:0}
+.h3{font-size:clamp(22px,2.5vw,32px);line-height:1.2;letter-spacing:-0.015em;font-weight:700;margin:0}
+.h4{font-size:clamp(18px,1.6vw,22px);line-height:1.3;font-weight:700;margin:0}
+.lead{font-size:clamp(16px,1.3vw,20px);line-height:1.6;color:var(--dl-gray);margin:0}
+.small{font-size:13px;line-height:1.5;color:var(--dl-gray);margin:0}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
+.wrap-tight{max-width:980px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
+section{padding:120px 0;position:relative;overflow:hidden;z-index:1}
+@media (max-width:900px){section{padding:90px 0}}
+@media (max-width:600px){section{padding:64px 0}.wrap,.wrap-tight{padding:0 20px}}
+
+/* ============================================================ */
+/* ===== NAVIGATION (floating animated pill, Framer-style) ===== */
+/* ============================================================ */
+.nav{
+  position:fixed;top:24px;left:50%;transform:translateX(-50%);
+  z-index:50;height:50px;
+  display:flex;align-items:center;justify-content:center;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,0.12);
+  background:rgba(15,15,15,0.78);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  box-shadow:0 12px 50px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.02) inset;
+  overflow:hidden;
+  transition:width 0.55s cubic-bezier(0.34,1.56,0.64,1), transform 0.3s ease, background 0.3s ease;
+  width:auto;
+}
+.nav.collapsed{width:50px;cursor:pointer}
+.nav.collapsed:hover{transform:translateX(-50%) scale(1.08);background:rgba(20,20,20,0.85)}
+.nav.collapsed:active{transform:translateX(-50%) scale(0.95)}
+
+.nav-content{
+  display:flex;align-items:center;
+  height:100%;padding:0 22px 0 18px;gap:24px;
+  white-space:nowrap;
+  transition:opacity 0.35s ease,transform 0.45s ease;
+}
+.nav.collapsed .nav-content{opacity:0;transform:translateX(-22px);pointer-events:none}
+
+.nav-logo{display:flex;align-items:center;flex:none}
+.nav-logo img{height:18px;width:auto;display:block;transition:transform 0.3s ease}
+.nav-logo:hover img{transform:scale(1.06)}
+
+.nav-links{display:flex;gap:2px;align-items:center}
+.nav-links a{
+  font-size:13.5px;font-weight:500;
+  color:rgba(255,255,255,0.7);
+  padding:7px 14px;border-radius:999px;
+  transition:color 0.3s ease,background 0.3s ease;
+}
+.nav-links a:hover{color:#fff;background:rgba(255,255,255,0.07)}
+
+.nav-icon{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  pointer-events:none;color:#fff;
+  opacity:0;transform:scale(0.7);
+  transition:opacity 0.35s ease, transform 0.45s cubic-bezier(0.34,1.56,0.64,1);
+}
+.nav.collapsed .nav-icon{opacity:1;transform:scale(1);transition-delay:0.15s}
+
+@media (max-width:768px){
+  /* Mobile: force nav into permanent collapsed/hamburger state, right-aligned */
+  .nav{
+    width:50px !important;cursor:pointer;
+    top:16px;left:auto;right:16px;
+    transform:none !important;
+  }
+  .nav:hover{transform:scale(1.08) !important;background:rgba(20,20,20,0.85)}
+  .nav:active{transform:scale(0.95) !important}
+  .nav .nav-content{opacity:0 !important;transform:translateX(-22px) !important;pointer-events:none !important}
+  .nav .nav-icon{opacity:1 !important;transform:scale(1) !important}
+}
+
+/* ===== MOBILE FULL-SCREEN MENU OVERLAY ===== */
+.mobile-menu{display:none}
+@media (max-width:768px){
+  .mobile-menu{
+    display:flex;
+    position:fixed;inset:0;z-index:100;
+    background:rgba(7,7,7,0.97);
+    backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+    flex-direction:column;align-items:center;justify-content:center;
+    gap:36px;
+    opacity:0;visibility:hidden;
+    transition:opacity 0.4s ease,visibility 0.4s ease;
+  }
+  .mobile-menu.open{opacity:1;visibility:visible}
+  .mobile-menu-close{
+    position:absolute;top:18px;right:18px;
+    width:46px;height:46px;border-radius:50%;
+    background:rgba(255,255,255,0.06);border:1px solid var(--dl-border-strong);
+    display:flex;align-items:center;justify-content:center;color:#fff;
+    transition:background 0.3s ease,transform 0.4s ease;
+  }
+  .mobile-menu-close:hover{background:rgba(255,255,255,0.12);transform:rotate(90deg)}
+  .mobile-menu-links{display:flex;flex-direction:column;align-items:center;gap:28px}
+  .mobile-menu-links a{
+    font-size:26px;font-weight:700;color:#fff;letter-spacing:-0.015em;
+    opacity:0;transform:translateY(20px);
+    transition:opacity 0.5s ease,transform 0.5s ease,color 0.3s ease;
+  }
+  .mobile-menu-links a:hover{color:var(--dl-blue)}
+  .mobile-menu.open .mobile-menu-links a{opacity:1;transform:translateY(0)}
+  .mobile-menu.open .mobile-menu-links a:nth-child(1){transition-delay:0.1s}
+  .mobile-menu.open .mobile-menu-links a:nth-child(2){transition-delay:0.18s}
+  .mobile-menu.open .mobile-menu-links a:nth-child(3){transition-delay:0.26s}
+  .mobile-menu.open .mobile-menu-links a:nth-child(4){transition-delay:0.34s}
+}
+
+/* ============================================================ */
+/* ===== HERO (transparent so cursor-aura shines through) ===== */
+/* ============================================================ */
+.hero{
+  position:relative;text-align:center;padding:140px 24px 100px;
+  background:transparent;
+}
+.hero-inner{position:relative;z-index:2;max-width:1100px;margin:0 auto}
+
+.pill{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:8px 16px;border:1px solid var(--dl-border-strong);
+  border-radius:999px;font-size:13px;color:rgba(255,255,255,0.85);
+  margin:60px auto 32px;background:rgba(255,255,255,0.02);
+  transition:border-color 0.4s ease,background 0.4s ease;
+}
+.pill:hover{border-color:var(--dl-blue);background:rgba(0,26,255,0.05)}
+.pill .pill-arrow{
+  display:inline-flex;align-items:center;gap:6px;color:#fff;font-weight:600;
+}
+.pill .pill-arrow svg{width:14px;height:14px;transition:transform 0.3s ease}
+.pill:hover .pill-arrow svg{transform:translateX(3px)}
+.pill .pill-divider{width:1px;height:14px;background:var(--dl-border-strong)}
+
+.hero-title{
+  font-size:clamp(40px,6.5vw,84px);
+  line-height:1.12;letter-spacing:-0.03em;
+  font-weight:800;margin:0 auto 28px;max-width:900px;
+  padding-bottom:0.15em;
+}
+.hero-title em{font-style:normal;display:inline-block;padding-bottom:0.28em;line-height:1.28}
+.hero-title em.gradient{
+  background:linear-gradient(90deg, #001AFF 0%, #4d5eff 25%, #ffffff 50%, #4d5eff 75%, #001AFF 100%);
+  background-size:220% auto;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shimmer 5.5s ease-in-out infinite;
+}
+
+.hero-sub{
+  font-size:clamp(16px,1.3vw,19px);line-height:1.65;
+  color:rgba(255,255,255,0.68);max-width:640px;margin:0 auto 40px;
+}
+
+.hero-buttons{
+  display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;
+  margin-bottom:64px;
+}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:14px 26px;border-radius:999px;
+  font-size:14.5px;font-weight:600;letter-spacing:-0.005em;
+  transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1),background 0.3s ease,border-color 0.3s ease,box-shadow 0.3s ease;
+  border:1px solid transparent;
+}
+.btn svg{width:14px;height:14px;transition:transform 0.3s ease}
+.btn:hover svg{transform:translateX(3px)}
+.btn-primary{background:var(--dl-blue);color:#fff;box-shadow:0 8px 30px rgba(0,26,255,0.35)}
+.btn-primary:hover{transform:translateY(-2px);background:#1a35ff;box-shadow:0 14px 40px rgba(0,26,255,0.5)}
+.btn-ghost{background:transparent;color:rgba(255,255,255,0.9);border-color:var(--dl-border-strong)}
+.btn-ghost:hover{transform:translateY(-2px);background:rgba(255,255,255,0.04);border-color:#fff}
+
+/* hero brand-logo bar — marquee + progressive blur edges */
+.hero-brands{
+  display:block;margin:0 auto;max-width:1100px;width:100%;
+}
+.hero-brands .hb-label{
+  text-align:center;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--dl-gray-dim);font-weight:600;margin-bottom:18px;
+}
+.logo-marquee{position:relative;overflow:hidden;padding:6px 0}
+.logo-track{
+  display:flex;gap:14px;align-items:center;
+  width:max-content;
+  animation:marquee 40s linear infinite;
+  will-change:transform;
+}
+.logo-track:hover{animation-play-state:paused}
+@keyframes marquee{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+.hero-brands .hb-item{
+  display:flex;align-items:center;justify-content:center;
+  height:60px;padding:10px 22px;border-radius:14px;
+  background:rgba(255,255,255,0.03);border:1px solid var(--dl-border);
+  transition:background 0.4s ease,border-color 0.4s ease,transform 0.4s ease;
+  min-width:160px;flex:none;
+}
+.hero-brands .hb-item:hover{background:rgba(255,255,255,0.06);border-color:var(--dl-border-strong);transform:translateY(-3px)}
+.hero-brands .hb-item img{max-height:36px;width:auto;max-width:130px;object-fit:contain;opacity:0.85;transition:opacity 0.4s ease}
+.hero-brands .hb-item:hover img{opacity:1}
+
+/* Progressive blur edges (ProgressiveBlur component port) */
+.logo-blur{position:absolute;top:0;bottom:0;width:140px;pointer-events:none;z-index:3}
+.logo-blur.left{left:0}
+.logo-blur.right{right:0}
+.lb-layer{position:absolute;inset:0;border-radius:inherit}
+/* Left edge: stronger blur near edge, fading inward */
+.logo-blur.left .lb-1{backdrop-filter:blur(0.5px);-webkit-backdrop-filter:blur(0.5px);-webkit-mask-image:linear-gradient(90deg, #000 0%, #000 75%, transparent 100%);mask-image:linear-gradient(90deg, #000 0%, #000 75%, transparent 100%)}
+.logo-blur.left .lb-2{backdrop-filter:blur(1.5px);-webkit-backdrop-filter:blur(1.5px);-webkit-mask-image:linear-gradient(90deg, #000 0%, #000 50%, transparent 80%);mask-image:linear-gradient(90deg, #000 0%, #000 50%, transparent 80%)}
+.logo-blur.left .lb-3{backdrop-filter:blur(3.5px);-webkit-backdrop-filter:blur(3.5px);-webkit-mask-image:linear-gradient(90deg, #000 0%, #000 25%, transparent 60%);mask-image:linear-gradient(90deg, #000 0%, #000 25%, transparent 60%)}
+.logo-blur.left .lb-4{backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);-webkit-mask-image:linear-gradient(90deg, #000 0%, transparent 40%);mask-image:linear-gradient(90deg, #000 0%, transparent 40%)}
+/* Right edge: mirror */
+.logo-blur.right .lb-1{backdrop-filter:blur(0.5px);-webkit-backdrop-filter:blur(0.5px);-webkit-mask-image:linear-gradient(-90deg, #000 0%, #000 75%, transparent 100%);mask-image:linear-gradient(-90deg, #000 0%, #000 75%, transparent 100%)}
+.logo-blur.right .lb-2{backdrop-filter:blur(1.5px);-webkit-backdrop-filter:blur(1.5px);-webkit-mask-image:linear-gradient(-90deg, #000 0%, #000 50%, transparent 80%);mask-image:linear-gradient(-90deg, #000 0%, #000 50%, transparent 80%)}
+.logo-blur.right .lb-3{backdrop-filter:blur(3.5px);-webkit-backdrop-filter:blur(3.5px);-webkit-mask-image:linear-gradient(-90deg, #000 0%, #000 25%, transparent 60%);mask-image:linear-gradient(-90deg, #000 0%, #000 25%, transparent 60%)}
+.logo-blur.right .lb-4{backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);-webkit-mask-image:linear-gradient(-90deg, #000 0%, transparent 40%);mask-image:linear-gradient(-90deg, #000 0%, transparent 40%)}
+
+@media (max-width:700px){
+  .hero{padding:40px 20px 80px}
+  .pill{margin-top:32px;font-size:12px;padding:7px 14px}
+  .hero-buttons{margin-bottom:48px}
+  .hero-brands{gap:8px}
+  .hero-brands .hb-item{height:52px;min-width:120px;padding:8px 16px}
+  .hero-brands .hb-item img{max-height:30px;max-width:100px}
+}
+
+/* ============================================================ */
+/* ===== REST OF PAGE (same as V5 base) ===== */
+/* ============================================================ */
+.section-head{margin-bottom:56px;max-width:820px}
+.section-head .eyebrow{margin-bottom:18px;color:#fff}
+
+/* CHALLENGE */
+.challenge{background:var(--dl-black)}
+.challenge-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+@media (max-width:900px){.challenge-grid{grid-template-columns:1fr;gap:40px}}
+.poles{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:32px}
+@media (max-width:480px){.poles{grid-template-columns:1fr}}
+.pole{padding:22px;border:1px solid var(--dl-border);border-radius:14px;background:var(--dl-charcoal);transition:transform 0.4s ease,border-color 0.4s ease,background 0.4s ease}
+.pole:hover{transform:translateY(-3px);border-color:var(--dl-blue);background:#1c1c1c}
+.pole .label{font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--dl-gray-dim);font-weight:700;margin-bottom:8px}
+.pole .name{font-size:19px;font-weight:800;letter-spacing:-0.02em;margin-bottom:6px}
+.pole .desc{font-size:13px;color:var(--dl-gray);line-height:1.5}
+.math-card{background:var(--dl-charcoal);border:1px solid var(--dl-border);border-radius:18px;padding:32px}
+@media (max-width:600px){.math-card{padding:24px}}
+
+/* Value-card: replaces math-card in challenge section */
+.value-card{
+  background:linear-gradient(180deg, var(--dl-charcoal) 0%, #101010 100%);
+  border:1px solid var(--dl-border);border-radius:20px;padding:34px;
+  transition:transform 0.5s ease,border-color 0.5s ease,box-shadow 0.5s ease;
+  position:relative;overflow:hidden;
+}
+.value-card:hover{transform:translateY(-3px);border-color:rgba(0,26,255,0.3);box-shadow:0 20px 50px rgba(0,0,0,0.4)}
+.value-card::before{
+  content:"";position:absolute;top:-20%;right:-20%;width:400px;height:400px;
+  background:radial-gradient(circle, rgba(0,26,255,0.12), transparent 60%);
+  pointer-events:none;
+}
+.value-lead{
+  font-size:15.5px;line-height:1.55;
+  color:rgba(255,255,255,0.85);
+  margin:0 0 22px;padding-bottom:18px;
+  border-bottom:1px solid rgba(255,255,255,0.08);
+  position:relative;font-weight:500;letter-spacing:-0.005em;
+}
+.value-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:14px;position:relative}
+.value-list li{display:flex;flex-direction:column;gap:3px;padding:12px 0 12px 26px;position:relative;border-bottom:1px solid rgba(255,255,255,0.05)}
+.value-list li:last-child{border-bottom:none;padding-bottom:6px}
+.value-list li::before{
+  content:"";position:absolute;left:0;top:18px;width:14px;height:14px;
+  background:#5d6dff;border-radius:50%;
+  box-shadow:0 0 0 4px rgba(0,26,255,0.18);
+}
+.value-list strong{font-size:14.5px;font-weight:700;color:#fff;letter-spacing:-0.005em}
+.value-list span{font-size:13px;color:rgba(255,255,255,0.6);line-height:1.5}
+.value-card-footer{
+  margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.08);
+  display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;
+  position:relative;
+}
+.vcf-label{font-size:12px;letter-spacing:0.16em;text-transform:uppercase;font-weight:600;color:var(--dl-gray-dim)}
+.vcf-price{font-size:24px;font-weight:800;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;color:#fff}
+.vcf-per{font-size:13px;font-weight:500;color:var(--dl-gray)}
+@media (max-width:600px){.value-card{padding:26px}.value-list li{padding-left:24px}.value-list li::before{top:16px;width:12px;height:12px}}
+.math-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--dl-border);font-size:15px}
+.math-row:last-child{border-bottom:none}
+.math-row .label{color:var(--dl-gray)}
+.math-row .val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.math-row.total{padding-top:18px;font-size:16px}
+.math-row.total .label{color:#fff;font-weight:700}
+.math-row.total .val{color:#ff6b6b;font-size:21px}
+.math-row.savings{font-size:16px;padding-top:18px;border-top:2px solid var(--dl-blue)}
+.math-row.savings .label{color:#fff;font-weight:700}
+.math-row.savings .val{color:#3dffb3;font-size:21px}
+
+/* UNIVERSE */
+.universe{
+  background:radial-gradient(900px 600px at 50% 40%, rgba(0,26,255,0.1), transparent 60%),var(--dl-charcoal);
+  padding:130px 0;
+}
+@media (max-width:700px){.universe{padding:80px 0}}
+.universe .section-head{text-align:center;margin-inline:auto;margin-bottom:64px}
+.universe-canvas{position:relative;max-width:1100px;margin:0 auto;height:680px;width:100%}
+@media (max-width:1024px){.universe-canvas{height:auto;display:flex;flex-direction:column;align-items:center;gap:40px;padding:20px 0}}
+.universe-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+@media (max-width:1024px){.universe-lines{display:none}}
+.line-flow{stroke-dasharray:6 8;animation:lineFlow 8s linear infinite}
+.line-flow.r{animation-direction:reverse;animation-duration:10s}
+.line-flow.slow{animation-duration:14s}
+.node{position:absolute;display:flex;flex-direction:column;align-items:center;gap:14px;z-index:2;text-align:center}
+@media (max-width:1024px){.node{position:relative !important;left:auto !important;right:auto !important;top:auto !important;bottom:auto !important}}
+.node-circle{position:relative;display:flex;align-items:center;justify-content:center;border-radius:50%;transition:transform 0.5s cubic-bezier(0.34,1.56,0.64,1);cursor:pointer;overflow:hidden}
+.node-circle::before{content:"";position:absolute;inset:-10px;border-radius:50%;border:1px dashed currentColor;opacity:0;transition:opacity 0.5s ease;animation:rotate 40s linear infinite;pointer-events:none}
+.node:hover .node-circle::before, .node.active .node-circle::before{opacity:0.35}
+.node-circle::after{content:"";position:absolute;inset:-1px;border-radius:50%;box-shadow:0 0 0 0 currentColor;opacity:0;pointer-events:none}
+.node:hover .node-circle::after, .node.active .node-circle::after{animation:pulseRing 2.2s ease-out infinite}
+.node:hover .node-circle, .node.active .node-circle{transform:scale(1.06)}
+.node-circle img{object-fit:contain;display:block}
+.node-info .role{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;font-weight:700;opacity:0.75;margin-bottom:4px}
+.node-info .name{font-size:16px;font-weight:700;letter-spacing:-0.01em;margin-bottom:2px}
+.node-info .meta{font-size:12px;color:var(--dl-gray);font-weight:500}
+
+/* HUBS — repositioned: NG left vertically-centered, MD top-right with Sipom+LE underneath */
+.node.hub .node-circle{width:200px;height:200px;border:2px solid currentColor;animation:float 7s ease-in-out infinite}
+.node.hub.ng{color:#00cc0a;left:80px;top:240px}
+.node.hub.ng .node-circle{background:linear-gradient(180deg,#1a2b3c 0%,#0a1622 100%)}
+.node.hub.ng .node-circle img{max-width:72%;max-height:78%}
+
+.node.hub.md{color:#FFAE10;right:80px;top:80px}
+.node.hub.md .node-circle{background:#232323}
+.node.hub.md .node-circle img{max-width:65%;max-height:55%}
+
+/* SUBS — both clustered under MD */
+.node.sub .node-circle{width:140px;height:140px;border:2px solid currentColor;animation:float 6s ease-in-out infinite}
+
+.node.sub.sipom{color:#5677a8;right:260px;top:420px;animation-delay:1s}
+.node.sub.sipom .node-circle{background:linear-gradient(180deg,#1B3763 0%,#0e1c30 100%)}
+.node.sub.sipom .node-circle img{max-width:70%;max-height:50%}
+
+.node.sub.le{color:#a98768;right:80px;top:420px;animation-delay:1.6s}
+.node.sub.le .node-circle{background:#000000}
+.node.sub.le .node-circle img{max-width:80%;max-height:38%;width:80%;height:auto}
+.node.sub.le .node-info .name{font-family:'Libre Baskerville',serif;font-style:italic;font-weight:400;color:#c89e7a}
+
+.universe-note{margin-top:56px;text-align:center;max-width:780px;margin-inline:auto}
+.universe-note p{font-size:15px;color:var(--dl-gray);line-height:1.6;margin:0}
+.universe-note strong{color:#fff;font-weight:700}
+
+/* ANIMATIONS */
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes rotate{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes pulseRing{0%{box-shadow:0 0 0 0 currentColor;opacity:0.5}100%{box-shadow:0 0 0 18px currentColor;opacity:0}}
+@keyframes lineFlow{from{stroke-dashoffset:0}to{stroke-dashoffset:-28}}
+
+/* ANTI */
+.anti{background:var(--dl-black)}
+.rules-list{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:44px}
+@media (max-width:700px){.rules-list{grid-template-columns:1fr}}
+.rule{display:flex;gap:16px;padding:24px;background:var(--dl-charcoal);border:1px solid var(--dl-border);border-radius:14px;transition:transform 0.4s ease,border-color 0.4s ease,background 0.4s ease}
+.rule:hover{transform:translateY(-3px);border-color:var(--dl-blue);background:#1a1a1a}
+.rule .num{flex:none;width:36px;height:36px;border-radius:50%;background:var(--dl-blue);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px;transition:transform 0.4s ease}
+.rule:hover .num{transform:scale(1.1) rotate(-8deg)}
+.rule .body{font-size:14px;line-height:1.55}
+.rule .body strong{font-weight:700;display:block;margin-bottom:4px;color:#fff}
+.rule .body span{color:var(--dl-gray)}
+
+/* BRAND SECTIONS */
+.brand-section{padding:130px 0;position:relative}
+@media (max-width:900px){.brand-section{padding:90px 0}}
+@media (max-width:600px){.brand-section{padding:64px 0}}
+.brand-header{display:flex;align-items:center;gap:28px;margin-bottom:32px;flex-wrap:wrap}
+.brand-logo-wrap{width:160px;height:100px;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:18px 22px;flex:none;transition:transform 0.5s cubic-bezier(0.34,1.56,0.64,1)}
+.brand-logo-wrap:hover{transform:scale(1.04) rotate(-1deg)}
+.brand-logo-wrap img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+@media (max-width:480px){.brand-logo-wrap{width:140px;height:88px}}
+.brand-flag{display:inline-flex;align-items:center;gap:10px;padding:7px 16px;border-radius:999px;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;font-weight:700}
+.brand-title{font-size:clamp(34px,5vw,64px);line-height:1.18;letter-spacing:-0.025em;font-weight:800;margin:0 0 14px;padding-bottom:0.18em}
+.brand-tagline{font-size:clamp(17px,1.6vw,22px);margin:0 0 32px;opacity:0.85;line-height:1.4}
+.brand-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:start;margin-top:44px}
+@media (max-width:900px){.brand-grid{grid-template-columns:1fr;gap:32px}}
+.brand-block h4{margin:0 0 18px;font-size:14px;letter-spacing:0.16em;text-transform:uppercase;font-weight:700;opacity:0.7}
+.brand-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:14px}
+.brand-list li{font-size:15px;line-height:1.55;padding-left:24px;position:relative}
+.brand-list li::before{content:"";position:absolute;left:0;top:9px;width:10px;height:2px;background:currentColor;opacity:0.8}
+.brand-allocation{display:flex;flex-direction:column;gap:14px;padding:26px;border-radius:16px;border:1px solid currentColor;transition:transform 0.4s ease}
+.brand-allocation:hover{transform:translateY(-3px)}
+.brand-stat{display:flex;justify-content:space-between;align-items:baseline;gap:14px;font-size:14px}
+.brand-stat .key{opacity:0.75}
+.brand-stat .val{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+
+/* Email marketing block (per brand) */
+.email-block{
+  padding:28px;border-radius:16px;
+  border:1px solid rgba(255,255,255,0.12);
+  background:rgba(255,255,255,0.025);
+  transition:transform 0.4s ease,border-color 0.4s ease;
+}
+.email-block:hover{transform:translateY(-3px);border-color:rgba(255,255,255,0.22)}
+.email-block h4{margin:0 0 14px;font-size:18px;font-weight:700;letter-spacing:-0.01em;color:currentColor;text-transform:none;opacity:1}
+.email-block p{font-size:14px;line-height:1.6;color:rgba(255,255,255,0.72);margin:0 0 16px}
+.email-block p strong{color:#fff}
+.email-block ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:9px}
+.email-block li{font-size:13.5px;color:rgba(255,255,255,0.85);padding-left:22px;position:relative}
+.email-block li::before{content:"→";position:absolute;left:0;color:currentColor;opacity:0.9;font-weight:700}
+/* per-brand overrides */
+.brand-neptun .email-block{border-color:rgba(0,204,10,0.22);background:rgba(0,204,10,0.04)}
+.brand-neptun .email-block h4{color:var(--ng-green)}
+.brand-mosodepo .email-block{border-color:rgba(255,174,16,0.22);background:rgba(255,174,16,0.04)}
+.brand-mosodepo .email-block h4{color:var(--md-yellow)}
+.brand-sipom .email-block{border-color:rgba(58,86,136,0.4);background:rgba(27,55,99,0.15);border-radius:30px;font-family:'Montserrat',sans-serif}
+.brand-sipom .email-block h4{color:#9bb3dc;font-family:'Montserrat',sans-serif}
+.brand-sipom .email-block p,.brand-sipom .email-block li{font-family:'Satoshi','Inter',sans-serif}
+.brand-leather .email-block{border-color:rgba(158,133,75,0.4);background:rgba(136,110,81,0.06);border-radius:2px;font-family:'Raleway',sans-serif}
+.brand-leather .email-block h4{color:var(--le-gold-light);font-family:'Libre Baskerville',serif;font-weight:700;font-style:italic;font-size:20px}
+.brand-leather .email-block p,.brand-leather .email-block li{color:rgba(243,232,210,0.85);font-family:'Raleway',sans-serif}
+.brand-leather .email-block p{color:rgba(243,232,210,0.72)}
+
+/* NG */
+.brand-neptun{--ng-green:#00CC0A;background:radial-gradient(900px 500px at 80% 0%, rgba(0,204,10,0.18), transparent 55%),linear-gradient(180deg,#1A2B3C 0%,#0a1622 100%);color:#fff;font-family:'Poppins',sans-serif}
+.brand-neptun .brand-title,.brand-neptun .h2{font-family:'Poppins',sans-serif;font-weight:800}
+.brand-neptun .brand-flag{background:rgba(0,204,10,0.15);color:var(--ng-green);border:1px solid var(--ng-green)}
+.brand-neptun .brand-title em{font-style:normal;color:var(--ng-green)}
+.brand-neptun .brand-logo-wrap{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1)}
+.brand-neptun .brand-list li::before{background:var(--ng-green);height:3px;width:12px}
+.brand-neptun .brand-block h4{color:var(--ng-green)}
+.brand-neptun .brand-allocation{border-color:rgba(0,204,10,0.25);background:rgba(0,204,10,0.04)}
+.brand-neptun .brand-allocation .val{color:var(--ng-green)}
+
+/* MD */
+.brand-mosodepo{--md-yellow:#FFAE10;background:radial-gradient(900px 500px at 80% 0%, rgba(255,174,16,0.2), transparent 55%),linear-gradient(180deg,#1a1a1a 0%,#0e0e0e 100%);color:#fff;font-family:'Poppins',sans-serif}
+.brand-mosodepo .brand-title,.brand-mosodepo .h2{font-family:'Poppins',sans-serif;font-weight:900}
+.brand-mosodepo .brand-flag{background:rgba(255,174,16,0.12);color:var(--md-yellow);border:1px solid rgba(255,174,16,0.4)}
+.brand-mosodepo .brand-title em{font-style:normal;color:var(--md-yellow)}
+.brand-mosodepo .brand-logo-wrap{background:#232323;border:1px solid rgba(255,255,255,0.08);padding:18px 24px}
+.brand-mosodepo .brand-list li::before{background:var(--md-yellow);width:14px;height:3px}
+.brand-mosodepo .brand-block h4{color:var(--md-yellow)}
+.brand-mosodepo .brand-allocation{border-color:rgba(255,174,16,0.4);background:rgba(255,174,16,0.04)}
+.brand-mosodepo .brand-allocation .val{color:var(--md-yellow)}
+
+/* SIPOM */
+.brand-sipom{--sipom-red:#d62828;background:radial-gradient(900px 500px at 20% 0%, rgba(27,55,99,0.6), transparent 55%),radial-gradient(700px 500px at 100% 100%, rgba(58,86,136,0.3), transparent 55%),linear-gradient(180deg,#0a1424 0%,#070d18 100%);color:#fff;font-family:'Montserrat',sans-serif}
+.brand-sipom .brand-title,.brand-sipom .h2{font-family:'Montserrat',sans-serif;font-weight:800}
+.brand-sipom .brand-flag{background:rgba(58,86,136,0.18);color:#9bb3dc;border:1px solid rgba(58,86,136,0.5);border-radius:80px}
+.brand-sipom .brand-title em{font-style:normal;color:var(--sipom-red);font-family:'Montserrat',sans-serif;font-weight:800}
+.brand-sipom .brand-logo-wrap{background:#19355F;border:1px solid rgba(255,255,255,0.12);border-radius:80px}
+.brand-sipom .brand-list li::before{background:#9bb3dc;border-radius:80px;height:3px;width:14px}
+.brand-sipom .brand-block h4{color:#9bb3dc;font-family:'Montserrat',sans-serif}
+.brand-sipom .brand-allocation{border-color:rgba(58,86,136,0.5);background:rgba(27,55,99,0.2);border-radius:80px;padding-left:36px;padding-right:36px}
+.brand-sipom .brand-allocation .val{color:#9bb3dc}
+
+/* LE */
+.brand-leather{--le-cognac-light:#a98768;--le-gold:#9E854B;--le-gold-light:#c8a866;--le-cream:#f3e8d2;background:radial-gradient(900px 500px at 80% 0%, rgba(136,110,81,0.3), transparent 55%),radial-gradient(700px 500px at 0% 100%, rgba(158,133,75,0.12), transparent 55%),linear-gradient(180deg,#1a1009 0%,#0f0805 100%);color:var(--le-cream);font-family:'Raleway',sans-serif}
+.brand-leather .brand-title{font-family:'Libre Baskerville',serif;font-weight:700;letter-spacing:-0.005em}
+.brand-leather .brand-title em{font-style:italic;color:var(--le-cognac-light);font-weight:400}
+.brand-leather .brand-tagline{font-family:'Libre Baskerville',serif;font-size:clamp(20px,2vw,28px);font-weight:400;font-style:italic;color:var(--le-cream)}
+.brand-leather .brand-flag{background:rgba(136,110,81,0.18);color:var(--le-cognac-light);border:1px solid rgba(136,110,81,0.4);font-family:'Raleway',sans-serif;border-radius:2px}
+.brand-leather .brand-logo-wrap{background:#000000;border:1px solid rgba(136,110,81,0.3);border-radius:2px;padding:14px 22px}
+.brand-leather .brand-list li::before{background:var(--le-gold)}
+.brand-leather .brand-block h4{color:var(--le-gold-light);font-family:'Libre Baskerville',serif;font-weight:700;font-style:italic;text-transform:none;letter-spacing:0.02em;font-size:18px}
+.brand-leather .brand-allocation{border-color:rgba(158,133,75,0.4);background:rgba(136,110,81,0.06);border-radius:2px}
+.brand-leather .brand-allocation .val{color:var(--le-gold-light)}
+.segment-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:14px}
+@media (max-width:600px){.segment-grid{grid-template-columns:1fr}}
+.segment-grid .seg{padding:16px 18px;border:1px solid rgba(158,133,75,0.35);border-radius:2px;font-size:13.5px;line-height:1.5;transition:background 0.3s ease,border-color 0.3s ease}
+.segment-grid .seg:hover{background:rgba(158,133,75,0.06);border-color:rgba(158,133,75,0.6)}
+.segment-grid .seg strong{display:block;font-family:'Libre Baskerville',serif;font-size:17px;font-weight:700;font-style:italic;margin-bottom:4px;color:var(--le-gold-light)}
+
+/* SERVICES */
+.services{background:var(--dl-charcoal)}
+.service-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:48px}
+@media (max-width:1024px){.service-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.service-grid{grid-template-columns:1fr}}
+.svc-card{padding:30px 26px;background:var(--dl-surface);border:1px solid var(--dl-border);border-radius:16px;transition:transform 0.4s ease,border-color 0.4s ease,background 0.4s ease}
+.svc-card:hover{transform:translateY(-4px);border-color:var(--dl-blue);background:#202020}
+.svc-card .icon{width:42px;height:42px;border-radius:10px;background:rgba(0,26,255,0.18);color:#5d6dff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;margin-bottom:18px;transition:transform 0.4s ease,background 0.4s ease,color 0.4s ease}
+.svc-card:hover .icon{transform:rotate(-6deg) scale(1.08);background:var(--dl-blue);color:#fff}
+.svc-card h4{font-size:17px;font-weight:700;margin:0 0 10px;letter-spacing:-0.01em}
+.svc-card p{font-size:13.5px;line-height:1.6;color:var(--dl-gray);margin:0}
+
+/* PACKAGES */
+.packages{background:var(--dl-black)}
+.pkg-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:48px}
+@media (max-width:900px){.pkg-grid{grid-template-columns:1fr}}
+.pkg{padding:40px 32px;border-radius:22px;background:var(--dl-charcoal);border:1px solid var(--dl-border);display:flex;flex-direction:column;gap:22px;position:relative;transition:transform 0.5s ease,border-color 0.5s ease,box-shadow 0.5s ease,background 0.5s ease}
+@media (max-width:480px){.pkg{padding:32px 24px}}
+.pkg:hover{
+  transform:translateY(-6px);
+  border-color:var(--dl-blue);
+  background:linear-gradient(180deg,rgba(0,26,255,0.2) 0%,var(--dl-charcoal) 60%);
+  box-shadow:0 30px 60px rgba(0,26,255,0.25);
+}
+.pkg .pkg-name{font-size:12px;letter-spacing:0.2em;text-transform:uppercase;font-weight:700;color:var(--dl-gray-dim)}
+.pkg h3{font-size:28px;margin:0;line-height:1.2;letter-spacing:-0.02em;font-weight:800}
+.pkg .pkg-price{display:flex;align-items:baseline;gap:8px;margin:0;flex-wrap:wrap}
+.pkg .pkg-price .num{font-size:clamp(38px,5vw,50px);font-weight:800;letter-spacing:-0.025em;font-variant-numeric:tabular-nums}
+.pkg .pkg-price .per{font-size:13px;color:var(--dl-gray)}
+.pkg .pkg-desc{font-size:14.5px;color:var(--dl-gray);line-height:1.6;margin:0}
+.pkg ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:13px;border-top:1px solid var(--dl-border);padding-top:22px}
+.pkg li{display:flex;gap:12px;font-size:14px;line-height:1.55}
+.pkg li::before{content:"✓";color:#5d6dff;font-weight:800;flex:none;margin-top:1px}
+.pkg li strong{font-weight:700}
+.pkg li span{color:var(--dl-gray);font-size:12.5px;display:block;margin-top:2px}
+.pkg-includes{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.pkg-includes .chip{font-size:11px;letter-spacing:0.06em;text-transform:uppercase;font-weight:600;padding:5px 10px;border-radius:6px;background:rgba(255,255,255,0.04);border:1px solid var(--dl-border);color:var(--dl-gray)}
+
+.alloc-wrap{margin-top:72px}
+.campaign-note{
+  margin-top:72px;padding:44px;
+  border-radius:22px;
+  background:linear-gradient(135deg, rgba(0,26,255,0.18) 0%, rgba(0,26,255,0.05) 50%, var(--dl-charcoal) 100%);
+  border:1px solid rgba(0,26,255,0.3);
+  position:relative;overflow:hidden;
+  transition:transform 0.5s ease,border-color 0.5s ease;
+}
+.campaign-note:hover{transform:translateY(-3px);border-color:rgba(0,26,255,0.5)}
+.campaign-note::before{
+  content:"";position:absolute;top:-50%;right:-30%;
+  width:600px;height:600px;
+  background:radial-gradient(circle, rgba(0,26,255,0.18), transparent 60%);
+  pointer-events:none;
+}
+.campaign-note-eyebrow{
+  font-size:11px;letter-spacing:0.22em;text-transform:uppercase;font-weight:700;
+  color:#5d6dff;margin-bottom:14px;position:relative;
+}
+.campaign-note h3{position:relative}
+.campaign-note p{position:relative;color:rgba(255,255,255,0.78);max-width:900px}
+@media (max-width:600px){.campaign-note{padding:28px}}
+.alloc-scroll{overflow-x:auto;margin-top:20px;-webkit-overflow-scrolling:touch}
+.alloc-table{width:100%;min-width:680px;border-collapse:collapse;font-size:14px}
+.alloc-table th,.alloc-table td{padding:14px 10px;text-align:left;border-bottom:1px solid var(--dl-border)}
+.alloc-table th{font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--dl-gray-dim);font-weight:700;white-space:nowrap}
+.alloc-table td{vertical-align:middle}
+.alloc-table .num{font-variant-numeric:tabular-nums;font-weight:600;text-align:right;white-space:nowrap}
+.alloc-table .brand-cell{font-weight:700;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.alloc-table .dot{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none}
+.alloc-table tbody tr{transition:background 0.3s ease}
+.alloc-table tbody tr:hover{background:rgba(255,255,255,0.025)}
+
+/* CTA */
+.cta{background:radial-gradient(900px 600px at 50% 0%,rgba(0,26,255,0.3),transparent 60%),var(--dl-black);text-align:center;padding:140px 0;border-top:1px solid var(--dl-border)}
+@media (max-width:700px){.cta{padding:80px 0}}
+.cta h2{font-size:clamp(32px,5vw,60px);line-height:1.1;letter-spacing:-0.025em;font-weight:800;margin:0;max-width:900px;margin-inline:auto;padding-bottom:0.08em}
+
+.footer{padding:42px 0;background:#050505}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.footer-logo img{height:20px;width:auto;display:block}
+.footer .small{font-size:12px}
+
+.reveal{opacity:0;transform:translateY(36px);transition:opacity 0.9s ease-out,transform 0.9s ease-out}
+.reveal.in{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<div class="cursor-aura" aria-hidden="true"></div>
+
+<!-- ===== NAV (floating pill desktop / hamburger mobile) ===== -->
+<nav class="nav" id="nav" aria-label="Fő navigáció">
+  <div class="nav-content">
+    <a href="#top" class="nav-logo" aria-label="dropline">
+      <img src="https://cdn.prod.website-files.com/67696bf6a7f399ccfcfd653f/676976986befa745c559cddd_Dropline_logo_web.png" alt="dropline">
+    </a>
+    <div class="nav-links">
+      <a href="#kihivas">A kihívás</a>
+      <a href="#universe">Márkauniverzum</a>
+      <a href="#brands">Márkák</a>
+      <a href="#csomagok">Csomagok</a>
+    </div>
+  </div>
+  <div class="nav-icon" aria-hidden="true">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </div>
+</nav>
+
+<!-- ===== MOBILE MENU OVERLAY ===== -->
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <button class="mobile-menu-close" id="mobileMenuClose" aria-label="Menü bezárása">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+  </button>
+  <div class="mobile-menu-links">
+    <a href="#kihivas">A kihívás</a>
+    <a href="#universe">Márkauniverzum</a>
+    <a href="#brands">Márkák</a>
+    <a href="#csomagok">Csomagok</a>
+  </div>
+</div>
+
+<!-- ===== HERO ===== -->
+<header class="hero" id="top">
+  <div class="hero-inner">
+    <h1 class="hero-title">Négy márka.<br/><em class="gradient gradient-anim">Egy rendszer.</em></h1>
+
+    <p class="hero-sub">Neptun Globe és Mosódepó a portfolió két fajsúlyos kommunikációs pólusa. A Sipom és a Leather Expert önálló márkák, amelyek a Mosódepó értékesítési csatornáján kapnak kiemelt láthatóságot — saját arculattal és audience-szel.</p>
+
+    <div class="hero-buttons">
+      <a href="#csomagok" class="btn btn-primary">
+        Csomagok megnézése
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#universe" class="btn btn-ghost">
+        Márkauniverzum
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <div class="hero-brands" aria-label="A portfolió márkái">
+      <div class="hb-label">A portfolió márkái</div>
+      <div class="logo-marquee">
+        <div class="logo-track">
+          <a class="hb-item" href="#brand-neptun">
+            <img src="https://neptunglobe.hu/images/rendszer/NeptunGlobe_Primary-dark_bg-full_vertical.svg" alt="Neptun Globe">
+          </a>
+          <a class="hb-item dark" href="#brand-mosodepo" style="background:#232323;border-color:rgba(255,255,255,0.12)">
+            <img src="https://www.mosodepo.hu/!common_design/custom/mosodepo.unas.hu/element/layout_hu_header_logo-300x80_1_default_retina.png?time=1690443005" alt="Mosódepó">
+          </a>
+          <a class="hb-item" href="#brand-sipom" style="background:#19355F;border-color:rgba(255,255,255,0.18)">
+            <img src="https://www.sipom.it/assets/images/logo.png" alt="Sipom" style="opacity:1">
+          </a>
+          <a class="hb-item" href="#brand-leather" style="background:#000000;border-color:rgba(136,110,81,0.4)">
+            <img src="https://leatherexpert.pl/wp-content/uploads/2022/11/cropped-logo-600x120.png" alt="Leather Expert" style="opacity:1">
+          </a>
+          <!-- Duplicate set for seamless marquee loop -->
+          <a class="hb-item" href="#brand-neptun" aria-hidden="true" tabindex="-1">
+            <img src="https://neptunglobe.hu/images/rendszer/NeptunGlobe_Primary-dark_bg-full_vertical.svg" alt="">
+          </a>
+          <a class="hb-item dark" href="#brand-mosodepo" aria-hidden="true" tabindex="-1" style="background:#232323;border-color:rgba(255,255,255,0.12)">
+            <img src="https://www.mosodepo.hu/!common_design/custom/mosodepo.unas.hu/element/layout_hu_header_logo-300x80_1_default_retina.png?time=1690443005" alt="">
+          </a>
+          <a class="hb-item" href="#brand-sipom" aria-hidden="true" tabindex="-1" style="background:#19355F;border-color:rgba(255,255,255,0.18)">
+            <img src="https://www.sipom.it/assets/images/logo.png" alt="" style="opacity:1">
+          </a>
+          <a class="hb-item" href="#brand-leather" aria-hidden="true" tabindex="-1" style="background:#000000;border-color:rgba(136,110,81,0.4)">
+            <img src="https://leatherexpert.pl/wp-content/uploads/2022/11/cropped-logo-600x120.png" alt="" style="opacity:1">
+          </a>
+        </div>
+        <div class="logo-blur left" aria-hidden="true">
+          <div class="lb-layer lb-1"></div>
+          <div class="lb-layer lb-2"></div>
+          <div class="lb-layer lb-3"></div>
+          <div class="lb-layer lb-4"></div>
+        </div>
+        <div class="logo-blur right" aria-hidden="true">
+          <div class="lb-layer lb-1"></div>
+          <div class="lb-layer lb-2"></div>
+          <div class="lb-layer lb-3"></div>
+          <div class="lb-layer lb-4"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== CHALLENGE ===== -->
+<section class="challenge reveal" id="kihivas">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">A kihívás</div>
+      <h2 class="h2"><span class="gradient">Négy márka. Két fő pólus. Egy beszállító.</span></h2>
+    </div>
+
+    <div class="challenge-grid">
+      <div>
+        <p class="lead" style="margin-bottom:24px">A Neptun Globe Kft. portfoliójában két fajsúlyos kommunikációs pólus van: a <strong style="color:#fff">Neptun Globe</strong> mint B2B műhely- és szervizfelszerelési márka, és a <strong style="color:#fff">Mosódepó</strong> mint D2C autóápolás retail webshop. A Sipom és a Leather Expert önálló márkák, amelyek a Mosódepó értékesítési csatornáján futnak.</p>
+
+        <div class="poles">
+          <div class="pole"><div class="label">Fő pólus 1</div><div class="name">Neptun Globe</div><div class="desc">B2B műhely / szerviz. Saját webshop (ngshop.hu), Meta + Google Ads.</div></div>
+          <div class="pole"><div class="label">Fő pólus 2</div><div class="name">Mosódepó</div><div class="desc">D2C autóápolás retail. Saját stúdió, multi-brand kínálat (Sipom + LE értékesítés).</div></div>
+        </div>
+      </div>
+
+      <div class="value-card">
+        <div class="eyebrow" style="margin-bottom:14px;color:#5d6dff">A portfolió-modell előnye</div>
+        <p class="value-lead">A 4 márka kommunikációja összehangoltan, rendszerként működik.</p>
+        <ul class="value-list">
+          <li><strong>4 márka szigorú audience-szigeteléssel</strong><span>4 külön Meta pixel scope, anti-kannibalizációs garanciával.</span></li>
+          <li><strong>Integrált kampány-szemlélet</strong><span>Promóciók egyszerre minden csatornán: banner, hírlevél, hirdetés, poszt.</span></li>
+          <li><strong>AI-támogatott tartalomgyártás</strong><span>Webshop-vizuál, hirdetés, organikus — egy gyártási folyamatban.</span></li>
+          <li><strong>Hírlevél marketing minden márkára</strong><span>Klaviyo automatikák — kosárelhagyó, repeat purchase, kampány.</span></li>
+          <li><strong>Banner / vizuál gyártás benne</strong><span>Igény szerint, külön számla nélkül.</span></li>
+        </ul>
+        <div class="value-card-footer">
+          <span class="vcf-label">Standard csomag-tól</span>
+          <span class="vcf-price">340 000 Ft <span class="vcf-per">+ áfa / hó</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== UNIVERSE ===== -->
+<section class="universe reveal" id="universe">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">A megoldás</div>
+      <h2 class="h2"><span class="gradient">Márkauniverzum</span></h2>
+      <p class="lead" style="margin-top:18px;margin-inline:auto">Két fő pólus, két önálló márka a Mosódepó csatornáján. Mindegyik saját arculattal, saját közönséggel, saját pixellel. A különbség nem probléma — ez a portfolió ereje.</p>
+    </div>
+
+    <div class="universe-canvas">
+      <svg class="universe-lines" viewBox="0 0 1100 680" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="ng-md" x1="0" x2="1">
+            <stop offset="0" stop-color="#00CC0A" stop-opacity="0.55"/>
+            <stop offset="1" stop-color="#FFAE10" stop-opacity="0.55"/>
+          </linearGradient>
+        </defs>
+        <!-- NG (center 180, 340) <-> MD (center 920, 180) -->
+        <line class="line-flow slow" x1="280" y1="320" x2="820" y2="200" stroke="url(#ng-md)" stroke-width="1.4"/>
+        <!-- MD <-> Sipom: from MD bottom-left to Sipom top -->
+        <line class="line-flow" x1="900" y1="280" x2="770" y2="420" stroke="#FFAE10" stroke-width="1.1" stroke-opacity="0.45"/>
+        <!-- MD <-> LE: vertical -->
+        <line class="line-flow r" x1="940" y1="280" x2="940" y2="420" stroke="#FFAE10" stroke-width="1.1" stroke-opacity="0.45"/>
+      </svg>
+
+      <div class="node hub ng" data-tilt>
+        <div class="node-circle">
+          <img src="https://neptunglobe.hu/images/rendszer/NeptunGlobe_Primary-dark_bg-full_vertical.svg" alt="Neptun Globe" loading="lazy"/>
+        </div>
+        <div class="node-info">
+          <div class="role" style="color:#00cc0a">HUB · B2B</div>
+          <div class="name">Neptun Globe</div>
+          <div class="meta">Műhely · szerviz · világítás</div>
+        </div>
+      </div>
+
+      <div class="node hub md" data-tilt>
+        <div class="node-circle">
+          <img src="https://www.mosodepo.hu/!common_design/custom/mosodepo.unas.hu/element/layout_hu_header_logo-300x80_1_default_retina.png?time=1690443005" alt="Mosódepó" loading="lazy"/>
+        </div>
+        <div class="node-info">
+          <div class="role" style="color:#FFAE10">HUB · B2C</div>
+          <div class="name">Mosódepó</div>
+          <div class="meta">D2C autóápolás · stúdió</div>
+        </div>
+      </div>
+
+      <div class="node sub sipom" data-tilt>
+        <div class="node-circle">
+          <img src="https://www.sipom.it/assets/images/logo.png" alt="Sipom" loading="lazy"/>
+        </div>
+        <div class="node-info">
+          <div class="role" style="color:#9bb3dc">ÖNÁLLÓ MÁRKA</div>
+          <div class="name">Sipom</div>
+          <div class="meta">Autóápolás · B2B/B2C</div>
+        </div>
+      </div>
+
+      <div class="node sub le" data-tilt>
+        <div class="node-circle">
+          <img src="https://leatherexpert.pl/wp-content/uploads/2022/11/cropped-logo-600x120.png" alt="Leather Expert" loading="lazy"/>
+        </div>
+        <div class="node-info">
+          <div class="role" style="color:#c89e7a">ÖNÁLLÓ MÁRKA</div>
+          <div class="name">Leather Expert</div>
+          <div class="meta">Bőrápolás · prémium</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="universe-note">
+      <p>A két fő pólus (Neptun Globe + Mosódepó) önálló kommunikációs ciklusban fut. A Sipom és Leather Expert önálló márkák a Mosódepó értékesítési csatornáján erősítenek, ugyanakkor <strong>saját Meta-jelenlétük is van</strong>: oda kerülnek a Mosódepóra gyártott tartalmak crossposting-ban, brand-helyes formában.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ANTI ===== -->
+<section class="anti reveal">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">A hozzáadott érték</div>
+      <h2 class="h2"><span class="gradient">Anti-kannibalizáció a működésünk alapja.</span></h2>
+      <p class="lead" style="margin-top:18px">A négy márka audience-e <strong style="color:#fff">soha nem keveredik</strong> fizetett hirdetésben. Külön pixel scope, külön custom audience pool, külön kreatív kontextus. A különbség nem probléma — ez a mi hozzáadott értékünk.</p>
+    </div>
+
+    <div class="rules-list">
+      <div class="rule"><div class="num">1</div><div class="body"><strong>Audience szigetelés — 4 külön Meta pixel</strong><span>4 külön Conversion API setup, 4 külön custom audience pool. Onboarding-feladat.</span></div></div>
+      <div class="rule"><div class="num">2</div><div class="body"><strong>Sipom B2B ≠ Neptun Globe B2B</strong><span>Detailing szakember ≠ műhely / szerviz szakember. Más vevő, más vásárlási ciklus, más üzenet.</span></div></div>
+      <div class="rule"><div class="num">3</div><div class="body"><strong>Sipom B2B ≠ Mosódepó B2C</strong><span>Profi vevő nem keverhető a hobbi detailerekkel — sem audience-szinten, sem kreatívban.</span></div></div>
+      <div class="rule"><div class="num">4</div><div class="body"><strong>Leather Expert ≠ autós üzenet</strong><span>A bútor / kézitáska / kárpitos B2B kommunikáció soha nem hordoz autós kontextust — még Mosódepó csatornán sem.</span></div></div>
+      <div class="rule"><div class="num">5</div><div class="body"><strong>Cross-promo csak organikus + landing szinten</strong><span>Mosódepó stúdió hitelesség használható organikus Sipom-tartalomban. Fizetett hirdetésben a márkák nem találkoznak.</span></div></div>
+      <div class="rule"><div class="num">6</div><div class="body"><strong>"Olcsó" szó minden márkánál tilos</strong><span>Helyette márka-specifikus megfogalmazás: profi ár-érték, gazdaságos üzemeltetés, befektetés a bőrbe, megbízható alternatíva.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BRAND SECTIONS ===== -->
+<div id="brands">
+
+<section class="brand-section brand-neptun reveal" id="brand-neptun">
+  <div class="wrap">
+    <div class="brand-header">
+      <div class="brand-logo-wrap"><img src="https://neptunglobe.hu/images/rendszer/NeptunGlobe_Primary-dark_bg-full_vertical.svg" alt="Neptun Globe"/></div>
+      <div><div class="brand-flag">FŐ PÓLUS 1 · B2B · MŰHELY / SZERVIZ</div></div>
+    </div>
+
+    <h2 class="brand-title">Neptun Globe <em>— a biztos pont a műhelyben.</em></h2>
+    <p class="brand-tagline">Megbízható alternatíva. Használati előny, szakmai hitelesség, biztos teljesítmény.</p>
+
+    <p class="lead" style="max-width:820px;color:rgba(255,255,255,0.78)">A Neptun Globe a portfolió névadó márkája és anyacége — és a portfolió egyetlen márkája, amelyhez Google Ads csatorna is kapcsolódik. A Berner / Würth-keresési szándékot célozzuk meg, anélkül hogy a versenytárs-neveket említenénk. A vevő tudja, hogy alternatíva-keresőként érkezik; a mi dolgunk, hogy a "megbízható alternatíva" üzenetet maradéktalanul átadjuk.</p>
+
+    <div class="brand-grid">
+      <div>
+        <div class="brand-block">
+          <h4>Mit csinálunk a Neptun Globe számára</h4>
+          <ul class="brand-list">
+            <li><strong>Meta Ads B2B</strong> — műhely / szerviz audience (Sipom audience-szel SOHA nem keveredve)</li>
+            <li><strong>Google Ads (PMax + RSA)</strong> — egyedi a portfolióban: féktisztító, munkalámpa, alternatíva-keresők</li>
+            <li><strong>Karakteres B2B copy</strong> — Berner-dialógus + Würth-edukatív + story-szerű probléma-hook</li>
+            <li><strong>Termékfókusz</strong> — féktisztító, autóápolási szerek, világítástechnika, műhely-eszközök</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="email-block">
+          <h4>Hírlevél marketing</h4>
+          <p>E-kereskedelmi vállalkozásoknál a hírlevél marketing <strong>elengedhetetlen csatorna</strong>: a saját email listával felmelegített ügyfeleket érünk el, a leghatékonyabb költség-érték aránnyal.</p>
+          <ul>
+            <li>Kosárelhagyó automatika</li>
+            <li>Üdvözlő flow új feliratkozóknak</li>
+            <li>Repeat purchase / post-buy follow-up</li>
+            <li>B2B műhely-szegmens kampány-hírlevelek</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="brand-section brand-mosodepo reveal" id="brand-mosodepo">
+  <div class="wrap">
+    <div class="brand-header">
+      <div class="brand-logo-wrap"><img src="https://www.mosodepo.hu/!common_design/custom/mosodepo.unas.hu/element/layout_hu_header_logo-300x80_1_default_retina.png?time=1690443005" alt="Mosódepó"/></div>
+      <div><div class="brand-flag">FŐ PÓLUS 2 · B2C · D2C RETAIL + STÚDIÓ</div></div>
+    </div>
+
+    <h2 class="brand-title">Mosódepó <em>— a hiteles partner.</em></h2>
+    <p class="brand-tagline">"Mi magunk is ezt használjuk." — szakértő, de nem felsőbbrendű.</p>
+
+    <p class="lead" style="max-width:820px;color:rgba(255,255,255,0.78)">A Mosódepó nemcsak egy webshop. Önálló autókozmetika stúdió, ahol napi szinten dolgoznak az általuk forgalmazott termékekkel (köztük Sipom és Leather Expert termékekkel). Ez a stúdió-hitelesség a márka legerősebb érve: nem elméleti ajánlás, hanem valódi tapasztalat.</p>
+
+    <div class="brand-grid">
+      <div>
+        <div class="brand-block">
+          <h4>Mit csinálunk a Mosódepó számára</h4>
+          <ul class="brand-list">
+            <li><strong>Meta Ads kampánystruktúra</strong> — Advantage+ Sales, Prospecting, Retargeting és Repeat-buyer swimlane-ek</li>
+            <li><strong>AI-támogatott kreatív tartalom</strong> — statikus és mozgóképes anyagok stúdió-content alapokon</li>
+            <li><strong>Performance optimalizáció</strong> — ROAS-monitorozás, kampányszintű scaling, anomália-detektálás</li>
+            <li><strong>Sipom + LE termék-kommunikáció</strong> — önálló márkák Mosódepón keresztüli értékesítése, brand-helyes kreatívokkal</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="email-block">
+          <h4>Hírlevél marketing</h4>
+          <p>E-kereskedelemnél a hírlevél marketing <strong>elengedhetetlen csatorna</strong>: a saját email listával felmelegített ügyfeleket érünk el, a leghatékonyabb költség-érték aránnyal.</p>
+          <ul>
+            <li>Kosárelhagyó automatika</li>
+            <li>Üdvözlő flow új feliratkozóknak</li>
+            <li>Repeat purchase / post-buy follow-up</li>
+            <li>Akciós kampány-hírlevelek + szegmensezés</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="brand-section brand-sipom reveal" id="brand-sipom">
+  <div class="wrap">
+    <div class="brand-header">
+      <div class="brand-logo-wrap"><img src="https://www.sipom.it/assets/images/logo.png" alt="Sipom"/></div>
+      <div><div class="brand-flag">ÖNÁLLÓ OLASZ MÁRKA · AUTÓÁPOLÁS</div></div>
+    </div>
+
+    <h2 class="brand-title">Sipom <em>— a profi partner.</em></h2>
+    <p class="brand-tagline">Olasz minőség, koncentrátum-fókusz, másnap is a polcon.</p>
+
+    <p class="lead" style="max-width:820px;color:rgba(255,255,255,0.78);font-family:'Montserrat',sans-serif">A Sipom önálló, több évtizedes olasz örökségre visszavezethető autóápolási márka. Olasz piacvezető termékek, koncentrátumok, saját formula. Szakmai partnerség hangnemben szólal meg: az ügyfél nem hobbi-detailer, hanem autómosó-tulajdonos, autókozmetika-vezető, viszonteladó. Középkategória ár, magas minőség — a koncentrátum nem érv, hanem matematika: a vevő számolja ki magának a gazdaságosságot.</p>
+
+    <div class="brand-grid">
+      <div>
+        <div class="brand-block">
+          <h4>Mit csinálunk a Sipom számára</h4>
+          <ul class="brand-list">
+            <li><strong>Crossposting Mosódepóról</strong> — a Mosódepó-csatornán futó kreatív B2B kontextusban újraírva Sipom-oldalra</li>
+            <li><strong>Saját Meta-jelenlét</strong> — B2B célzás (Mosódepó audience-szel SOHA nem keveredve)</li>
+            <li><strong>Edukatív tartalom</strong> — koncentrátum bekeverés, termékhasználati workflow, "mit használj polírozáshoz"</li>
+            <li><strong>Karakteres B2B copy</strong> — Berner-vonal dialógus + Würth-vonal edukatív szakmaiság</li>
+            <li><strong>Anti-kannibalizációs szabály</strong> — Sipom B2B audience soha nem találkozik Neptun Globe B2B audience-szel</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="email-block">
+          <h4>Hírlevél marketing</h4>
+          <p>E-kereskedelemnél a hírlevél marketing <strong>elengedhetetlen csatorna</strong>: a saját email listával felmelegített ügyfeleket érünk el, a leghatékonyabb költség-érték aránnyal.</p>
+          <ul>
+            <li>Kosárelhagyó automatika</li>
+            <li>B2B partner-újraaktiválás</li>
+            <li>Koncentrátum-promóció időzítés</li>
+            <li>Edukatív hírlevelek + szegmensezés</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="brand-section brand-leather reveal" id="brand-leather">
+  <div class="wrap">
+    <div class="brand-header">
+      <div class="brand-logo-wrap"><img src="https://leatherexpert.pl/wp-content/uploads/2022/11/cropped-logo-600x120.png" alt="Leather Expert"/></div>
+      <div><div class="brand-flag">ÖNÁLLÓ MÁRKA · PRÉMIUM BŐRÁPOLÁS · 4 SZEGMENS</div></div>
+    </div>
+
+    <h2 class="brand-title">Leather Expert <em>— a bőrtisztítás és bőrápolás szakértője.</em></h2>
+    <p class="brand-tagline">Befektetés a bőrbe. Tapasztalaton és teszteléseken alapuló megoldások.</p>
+
+    <p class="lead" style="max-width:820px;color:rgba(243,232,210,0.8)">A Leather Expert évek tapasztalatát képviselő márka, amely fáradhatatlanul újít, hogy új mércét állítson a bőripari termékkategóriában — mindig is ez volt a végső célunk. Tökéletességre törekszünk, folyamatosan keressük az utat a tökéletes termék létrehozására. Hatékony termékeket kínálunk profi bőrfelújításhoz és festéshez. A bőrfestés a felújító kiteinkkel kombinálva tartós, kiváló eredményt biztosít — különösen a Leather Repair Kit és a bőrkormány-felújító kit teljesítményével.</p>
+
+    <div class="brand-grid">
+      <div>
+        <div class="brand-block">
+          <h4>Mit csinálunk a Leather Expert számára</h4>
+          <ul class="brand-list">
+            <li><strong>Crossposting Mosódepóról</strong> — termék-content átadaptálva LE-saját brand hangnemben</li>
+            <li><strong>Saját Meta-jelenlét</strong> — 4 szegmens dedikált kreatívval (bútor / autóbelső / kézitáska / kárpitos B2B)</li>
+            <li><strong>Klaviyo email flow támogatás</strong> — repeat purchase fókusz, edukatív hírlevél</li>
+            <li><strong>Szegmens-specifikus tartalomgyártás</strong> — bútor lifestyle, kézitáska editorial, kárpitos B2B</li>
+          </ul>
+        </div>
+
+        <div class="brand-block" style="margin-top:32px">
+          <h4>A négy szegmens</h4>
+          <div class="segment-grid">
+            <div class="seg"><strong>Bútor</strong>Befektetés a bőrbe — otthon-érték megőrzés. Tisztító + kondicionáló kit.</div>
+            <div class="seg"><strong>Autóbelső</strong>Az autóüléses bőr is bőr. Hosszú távú érték — NEM autós marketinggel.</div>
+            <div class="seg"><strong>Kézitáska</strong>Patinát, nem kopást. Editorial vizuál, prémium fashion-kontextus.</div>
+            <div class="seg"><strong>Kárpitos B2B</strong>Egy beszállító, minden bőrtípusra. Mennyiségi rendelés, szakma.</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="email-block le-email">
+          <h4>Hírlevél marketing</h4>
+          <p>E-kereskedelemnél a hírlevél marketing <strong>elengedhetetlen csatorna</strong>: a saját email listával felmelegített ügyfeleket érünk el, a leghatékonyabb költség-érték aránnyal.</p>
+          <ul>
+            <li>Kosárelhagyó automatika</li>
+            <li>4 szegmens-specifikus newsletter</li>
+            <li>Repeat purchase / post-buy follow-up</li>
+            <li>Bőrápolási edukatív sorozat</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+<!-- end brands wrapper -->
+
+<section class="services reveal">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Szolgáltatás</div>
+      <h2 class="h2"><span class="gradient">Mit csinálunk havonta?</span></h2>
+    </div>
+
+    <div class="service-grid">
+      <div class="svc-card">
+        <div class="icon">→</div>
+        <h4>Hirdetéskezelés</h4>
+        <p>Meta Ads a Neptun Globe-ra és a Mosódepóra. Google Ads a Neptun Globe-ra. A Sipom és a Leather Expert láthatósága elsősorban a Mosódepó értékesítési csatornáján keresztül épül, kiegészítve saját Meta-jelenléttel.</p>
+      </div>
+      <div class="svc-card">
+        <div class="icon">◆</div>
+        <h4>AI tartalomgyártás</h4>
+        <p>Márka-specifikus statikus képek és mozgóképes kreatívok havi szinten, mind a négy márka arculatához igazítva. Webshop-vizuálok, hirdetési kreatívok, organikus tartalom egy gyártási folyamatban.</p>
+      </div>
+      <div class="svc-card">
+        <div class="icon">@</div>
+        <h4>Hírlevél menedzsment</h4>
+        <p>Klaviyo flow setup és optimalizáció elsősorban a Neptun Globe és a Mosódepó számára: welcome, abandoned cart, repeat purchase, kampány-hírlevél. Havi 2-3 kampány márkánként.</p>
+      </div>
+      <div class="svc-card">
+        <div class="icon">▭</div>
+        <h4>Banner / vizuál gyártás</h4>
+        <p>Weboldal banner, kampány-banner, hero-vizuál — minden a retainerben. Igény szerinti gyártás, nem külön tétel, nem külön számla.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="packages reveal" id="csomagok">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Két csomag · azonos scope, eltérő volumen</div>
+      <h2 class="h2"><span class="gradient">Standard vagy Prémium?</span></h2>
+      <p class="lead" style="margin-top:18px">Mindkét csomag <strong style="color:#fff">teljes scope-pal érkezik</strong>: Neptun Globe és Mosódepó teljes kommunikációja, Sipom és LE crossposting, hirdetéskezelés, Klaviyo, banner gyártás. Az egyetlen különbség: <strong style="color:#fff">mennyit posztolunk havonta</strong>.</p>
+    </div>
+
+    <div class="pkg-grid">
+      <div class="pkg">
+        <div class="pkg-name">Standard</div>
+        <h3>Alap havi csomag</h3>
+        <div class="pkg-price"><span class="num">340 000</span><span class="per">Ft + áfa / hó</span></div>
+        <p class="pkg-desc">Havi tartalom-keret <strong style="color:#fff">4 AI videó + 8 AI kép</strong>, amelyet az ügyfél igény szerint, egyeztetés alapján oszt szét a 4 márka között. A teljes négy-márkás hirdetéskezelés, hírlevél és banner gyártás benne van.</p>
+        <div class="pkg-includes">
+          <span class="chip">Hirdetéskezelés</span>
+          <span class="chip">AI content</span>
+          <span class="chip">Hírlevél</span>
+          <span class="chip">Banner gyártás</span>
+          <span class="chip">Riport</span>
+        </div>
+        <ul>
+          <li><strong>Havi 4 AI videó + 8 AI kép</strong><span>Ügyfél döntése, melyik márkára mennyi menjen</span></li>
+          <li><strong>Crossposting-elv</strong><span>Mosódepóra készült Sipom-content a Sipom oldalra is kerül (MD branding nélkül). Ugyanez LE-re. Ezt az ügyfél maga dönti el használati irányonként.</span></li>
+          <li><strong>Hirdetéskezelés mind a 4 márkára</strong><span>Meta Ads (NG + MD) + Google Ads (NG) + Sipom/LE saját jelenlét</span></li>
+          <li><strong>Promóciós kampányok benne</strong><span>Ha kell havi promó — megcsináljuk, ez a PPC szolgáltatás része</span></li>
+          <li><strong>Hírlevél marketing (Klaviyo)</strong><span>Welcome / Abandoned cart / Repeat purchase automatikák + havi 2-3 kampány</span></li>
+          <li><strong>Banner + vizuál gyártás benne</strong><span>Igény szerint, nem külön tétel</span></li>
+          <li><strong>Havi portfolió-riport + heti státusz igény szerint</strong><span>Rugalmas egyeztetés Márk + Szilárd között</span></li>
+        </ul>
+      </div>
+
+      <div class="pkg">
+        <div class="pkg-name">Prémium</div>
+        <h3>Unlimited havi csomag</h3>
+        <div class="pkg-price"><span class="num">500 000</span><span class="per">Ft + áfa / hó</span></div>
+        <p class="pkg-desc"><strong style="color:#fff">Korlátlan tartalom-volumen</strong> — folyamatos, rendszeres posztolás mind a 4 márkára. Ugyanaz a scope mint a Standardban, de tartalom-limit nélkül: amennyi kell, annyit gyártunk.</p>
+        <div class="pkg-includes">
+          <span class="chip">Hirdetéskezelés</span>
+          <span class="chip">Unlimited AI content</span>
+          <span class="chip">Hírlevél</span>
+          <span class="chip">Banner gyártás</span>
+          <span class="chip">Riport</span>
+        </div>
+        <ul>
+          <li><strong>Unlimited AI tartalom</strong><span>Mind a 4 márka oldalára folyamatos, rendszeres posztolás</span></li>
+          <li><strong>Maximum fókusz NG + MD-n</strong><span>A két fő pólus napi-heti posztolási ütemben</span></li>
+          <li><strong>Sipom + LE saját dedikált tartalom</strong><span>Nem csak crossposting — saját márka-narratíva is</span></li>
+          <li><strong>Hirdetéskezelés mind a 4 márkára</strong><span>Meta + Google Ads + promóciós kampányok benne</span></li>
+          <li><strong>Aktív Klaviyo flow + havi 3-4 kampány</strong><span>Mind a 4 márkára, automatikákkal</span></li>
+          <li><strong>Banner + vizuál gyártás benne</strong><span>Igény szerint, korlátlan</span></li>
+          <li><strong>Havi portfolió-riport + heti státusz igény szerint</strong><span>Brand-szegmentált formátum, rugalmas egyeztetés</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="campaign-note">
+      <div class="campaign-note-eyebrow">Integrált kampány-szemlélet</div>
+      <h3 class="h3" style="margin-bottom:16px">Egy promóció — minden csatornán együtt.</h3>
+      <p class="lead" style="font-size:16px;line-height:1.65">A csomagokban <strong style="color:#fff">teljes mértékben kampány-szemlélettel dolgozunk</strong>: ha van egy promóciós kampány, azt integráltan és összetetten kezeljük. Egy időben, egy üzenettel készül róla a <strong style="color:#fff">weboldali banner</strong>, a <strong style="color:#fff">weboldali kommunikáció</strong>, a <strong style="color:#fff">hírlevelek</strong>, a <strong style="color:#fff">hirdetési kreatívok</strong> és a <strong style="color:#fff">posztok</strong> is. A kampány nem szétaprózódik — egy egész történet, több csatornán.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="footer-logo">
+      <img src="https://cdn.prod.website-files.com/67696bf6a7f399ccfcfd653f/676976986befa745c559cddd_Dropline_logo_web.png" alt="dropline">
+    </div>
+    <div class="small">© 2026 dropline · Neptun Globe Kft.</div>
+  </div>
+</footer>
+
+<script>
+// Reveal-on-scroll
+const ro = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+// ===== Nav: floating pill (desktop) + mobile fullscreen overlay =====
+const nav = document.getElementById('nav');
+const mobileMenu = document.getElementById('mobileMenu');
+const mobileMenuClose = document.getElementById('mobileMenuClose');
+let lastY = 0, collapseY = 0, isExpanded = true;
+const EXPAND_THRESHOLD = 80;
+const COLLAPSE_TRIGGER = 150;
+
+function isMobile(){ return window.innerWidth <= 768; }
+
+function openMobileMenu(){
+  mobileMenu.classList.add('open');
+  mobileMenu.setAttribute('aria-hidden','false');
+  document.body.style.overflow = 'hidden';
+}
+function closeMobileMenu(){
+  mobileMenu.classList.remove('open');
+  mobileMenu.setAttribute('aria-hidden','true');
+  document.body.style.overflow = '';
+}
+mobileMenuClose.addEventListener('click', closeMobileMenu);
+mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMobileMenu));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMobileMenu(); });
+
+// Desktop only: scroll-direction collapse/expand
+window.addEventListener('scroll', () => {
+  if (isMobile()) return;
+  const y = window.scrollY;
+  if (isExpanded && y > lastY && y > COLLAPSE_TRIGGER) {
+    nav.classList.add('collapsed');
+    collapseY = y;
+    isExpanded = false;
+  } else if (!isExpanded && y < lastY && (collapseY - y) > EXPAND_THRESHOLD) {
+    nav.classList.remove('collapsed');
+    isExpanded = true;
+  }
+  lastY = y;
+}, { passive: true });
+
+// Nav click handler
+nav.addEventListener('click', (e) => {
+  if (isMobile()){
+    // Mobile: open full-screen menu (unless user clicked a link directly)
+    if (!e.target.closest('a')) openMobileMenu();
+    return;
+  }
+  // Desktop: expand pill if collapsed
+  if (!isExpanded) {
+    e.preventDefault();
+    nav.classList.remove('collapsed');
+    isExpanded = true;
+  }
+});
+// Prevent link click from re-triggering pill expand
+nav.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', (e) => e.stopPropagation());
+});
+
+// Cursor aura (throttled)
+let mx = 50, my = 30, ticking = false;
+const aura = document.querySelector('.cursor-aura');
+function updateAura(){
+  if (aura) aura.style.background = `radial-gradient(700px circle at ${mx}% ${my}%, rgba(0,26,255,0.18), transparent 55%)`;
+  ticking = false;
+}
+window.addEventListener('mousemove', (e) => {
+  mx = (e.clientX / window.innerWidth) * 100;
+  my = (e.clientY / window.innerHeight) * 100;
+  if (!ticking){ requestAnimationFrame(updateAura); ticking = true; }
+}, { passive: true });
+
+// Universe node tilt + tap-to-activate
+document.querySelectorAll('[data-tilt]').forEach(el => {
+  el.addEventListener('mousemove', (ev) => {
+    const r = el.getBoundingClientRect();
+    const x = (ev.clientX - r.left) / r.width - 0.5;
+    const y = (ev.clientY - r.top) / r.height - 0.5;
+    el.style.transform = `perspective(800px) rotateX(${-y*5}deg) rotateY(${x*5}deg)`;
+  });
+  el.addEventListener('mouseleave', () => { el.style.transform = ''; });
+  el.addEventListener('click', () => {
+    document.querySelectorAll('[data-tilt].active').forEach(n => { if (n !== el) n.classList.remove('active'); });
+    el.classList.toggle('active');
+  });
+});
+</script>
+
+</body>
+</html>
